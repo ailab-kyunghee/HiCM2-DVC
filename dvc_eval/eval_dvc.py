@@ -345,7 +345,7 @@ def eval_dvc(submission, references, tious=[0.3, 0.5, 0.7, 0.9], distances=[1, 3
         for y in ["Recall", "Precision", "F1"]:
             loc_score[y + "@" + str(x)] = score[y][i]
     for y in ["Recall", "Precision", "F1"]:
-        loc_score[y] = np.array([score[y][i] for i in range(4)]).mean()
+        loc_score[y] = np.array(score[y][:len(tious)]).mean()
     if distances:
         for i, x in enumerate(distances):
             for y in ["Recall", "Precision", "F1"]:
